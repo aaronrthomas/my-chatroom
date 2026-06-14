@@ -1,0 +1,30 @@
+mutation CreateSeedData @transaction {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      email: "alice@example.com",
+      displayName: "Alice"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      email: "bob@example.com",
+      displayName: "Bob"
+    }
+  ])
+  room_insertMany(data: [
+    {
+      id: "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+      name: "General",
+      createdAt: "2023-10-27T10:00:00Z",
+      createdById: "550e8400-e29b-41d4-a716-446655440000"
+    }
+  ])
+  message_insertMany(data: [
+    {
+      content: "Hello everyone!",
+      createdAt: "2023-10-27T10:05:00Z",
+      roomId: "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+      userId: "550e8400-e29b-41d4-a716-446655440000"
+    }
+  ])
+}

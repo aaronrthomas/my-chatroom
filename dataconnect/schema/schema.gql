@@ -1,0 +1,31 @@
+type User @table {
+  email: String!
+  displayName: String!
+  avatarUrl: String
+  bio: String
+}
+
+type Profile @table {
+  themePreference: String!
+  user: User!
+}
+
+type Room @table {
+  name: String!
+  description: String
+  createdAt: Timestamp!
+  createdBy: User
+}
+
+type Message @table {
+  content: String!
+  createdAt: Timestamp!
+  room: Room!
+  user: User!
+}
+
+type RoomMember @table(key: ["room", "user"]) {
+  room: Room!
+  user: User!
+  joinedAt: Timestamp!
+}
